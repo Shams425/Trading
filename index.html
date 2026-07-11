@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Risk Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="calculator-container">
+        <header class="calc-header">
+            <h1>Trading Risk Calculator</h1>
+            <p>Professional-grade risk management for your trades.</p>
+        </header>
+
+        <!-- Top Global Settings Bar -->
+        <div class="global-settings">
+            <div class="input-group-inline">
+                <label>ACCOUNT</label>
+                <input type="number" id="account-balance" value="10000">
+            </div>
+            <div class="input-group-inline">
+                <label>RISK %</label>
+                <input type="number" id="risk-percent" value="1" step="0.1">
+            </div>
+        </div>
+
+        <!-- Main Dashboard Split -->
+        <div class="main-dashboard">
+
+            <!-- Left Side: Inputs -->
+            <div class="panel position-calculator">
+                <h2><span class="icon">$</span> Position Calculator</h2>
+
+                <div class="input-block">
+                    <label for="entry-price">Token Entry Price</label>
+                    <input type="number" id="entry-price" value="100">
+                </div>
+
+                <div class="input-block">
+                    <label for="stop-loss-percent">Desired Stop Loss % Distance</label>
+                    <input type="number" id="stop-loss-percent" value="5" step="0.5">
+                    <small style="color: var(--text-muted); font-size: 11px;">Your stop loss price will auto-calculate
+                        based on this %.</small>
+                </div>
+
+                <div class="input-block">
+                    <label for="stop-loss">Calculated Stop Loss Price</label>
+                    <input type="number" id="stop-loss" value="95" readonly
+                        style="background-color: #f3f4f6; cursor: not-allowed;">
+                </div>
+
+                <button id="calculate-btn">Calculate Position Size</button>
+            </div>
+
+            <!-- Right Side: Results Details -->
+            <div class="panel position-details">
+                <h2>Position Details</h2>
+
+                <div class="result-box large">
+                    <span class="result-label">POSITION SIZE</span>
+                    <div class="result-value" id="res-position-size">0 units</div>
+                    <span class="result-subtext" id="res-notional">$0.00 notional</span>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-box">
+                        <span class="result-label">DOLLAR RISK</span>
+                        <div class="result-value text-purple" id="res-dollar-risk">$0.00</div>
+                        <span class="result-subtext" id="res-risk-percentage">0.00% of account</span>
+                    </div>
+                    <div class="result-box">
+                        <span class="result-label">STOP DISTANCE</span>
+                        <div class="result-value text-purple" id="res-stop-distance">0.00%</div>
+                    </div>
+                </div>
+
+                <div class="summary-footer" id="res-summary-text">
+                    Enter details and click calculate to view trade parameters.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Popup Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
