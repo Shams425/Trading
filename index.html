@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trading Risk Calculator</title>
+    <title>Trading Risk Calculator & Trade Logger</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,19 +12,19 @@
 
     <div class="calculator-container">
         <header class="calc-header">
-            <h1>Trading Risk Calculator</h1>
-            <p>Professional-grade risk management for your trades.</p>
+            <h1>Trading Risk Calculator & Journal</h1>
+            <p>Professional-grade risk management & trade tracking</p>
         </header>
 
         <!-- Top Global Settings Bar -->
         <div class="global-settings">
             <div class="input-group-inline">
-                <label>ACCOUNT</label>
-                <input type="number" id="account-balance" value="10000">
+                <label>ACCOUNT ($)</label>
+                <input type="number" id="account-balance" value="100">
             </div>
             <div class="input-group-inline">
                 <label>RISK %</label>
-                <input type="number" id="risk-percent" value="1" step="0.1">
+                <input type="number" id="risk-percent" value="2" step="0.1">
             </div>
         </div>
 
@@ -36,24 +36,30 @@
                 <h2><span class="icon">$</span> Position Calculator</h2>
 
                 <div class="input-block">
-                    <label for="entry-price">Token Entry Price</label>
-                    <input type="number" id="entry-price" value="100">
+                    <label for="entry-price">Token Entry Price ($)</label>
+                    <input type="number" id="entry-price" value="0.145" step="0.0001">
                 </div>
 
                 <div class="input-block">
-                    <label for="stop-loss-percent">Desired Stop Loss % Distance</label>
-                    <input type="number" id="stop-loss-percent" value="5" step="0.5">
-                    <small style="color: var(--text-muted); font-size: 11px;">Your stop loss price will auto-calculate
-                        based on this %.</small>
+                    <label for="stop-loss-percent">Stop Loss % Distance</label>
+                    <input type="number" id="stop-loss-percent" value="6.90" step="0.01">
+                    <small style="color: var(--text-muted); font-size: 11px;">Stop Loss Price auto-calculates based on this %.</small>
                 </div>
 
                 <div class="input-block">
-                    <label for="stop-loss">Calculated Stop Loss Price</label>
-                    <input type="number" id="stop-loss" value="95" readonly
-                        style="background-color: #f3f4f6; cursor: not-allowed;">
+                    <label for="stop-loss">Calculated Stop Loss Price ($)</label>
+                    <input type="number" id="stop-loss" value="0.135" step="0.0001">
                 </div>
 
-                <button id="calculate-btn">Calculate Position Size</button>
+                <div class="input-block">
+                    <label for="take-profit">Take Profit Price Target ($)</label>
+                    <input type="number" id="take-profit" value="0.165" step="0.0001">
+                </div>
+
+                <div class="button-group">
+                    <button id="calculate-btn">Calculate Parameters</button>
+                    <button id="add-trade-btn" class="btn-success">+ Add Trade to Journal</button>
+                </div>
             </div>
 
             <!-- Right Side: Results Details -->
@@ -63,7 +69,7 @@
                 <div class="result-box large">
                     <span class="result-label">POSITION SIZE</span>
                     <div class="result-value" id="res-position-size">0 units</div>
-                    <span class="result-subtext" id="res-notional">$0.00 notional</span>
+                    <span class="result-subtext" id="res-notional">$0.00 required capital</span>
                 </div>
 
                 <div class="results-grid">
@@ -73,14 +79,46 @@
                         <span class="result-subtext" id="res-risk-percentage">0.00% of account</span>
                     </div>
                     <div class="result-box">
-                        <span class="result-label">STOP DISTANCE</span>
-                        <div class="result-value text-purple" id="res-stop-distance">0.00%</div>
+                        <span class="result-label">TARGET PROFIT</span>
+                        <div class="result-value text-green" id="res-dollar-reward">$0.00</div>
+                        <span class="result-subtext" id="res-rr-ratio">R:R - 1:0.00</span>
                     </div>
                 </div>
 
                 <div class="summary-footer" id="res-summary-text">
                     Enter details and click calculate to view trade parameters.
                 </div>
+            </div>
+        </div>
+
+        <!-- Trade Journal Section -->
+        <div class="panel trade-journal-section">
+            <div class="journal-header">
+                <h2>Trade Journal & History</h2>
+                <div class="journal-stats">
+                    <span>Total Trades: <strong id="total-trades-count">0</strong></span>
+                    <span>P&L: <strong id="total-pnl">$0.00</strong></span>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="trade-table">
+                    <thead>
+                        <tr>
+                            <th>Entry</th>
+                            <th>Stop Loss ($)</th>
+                            <th>Take Profit ($)</th>
+                            <th>Units</th>
+                            <th>Capital ($)</th>
+                            <th>Status</th>
+                            <th>Adjust SL / TP</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trade-log-tbody">
+                        <!-- Dynamic trade rows render here -->
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
